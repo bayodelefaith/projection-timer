@@ -9,6 +9,8 @@ yarn.lock
 # Build output
 dist/
 build/
+release/
+dist_electron/
 .cache/
 
 # Environment variables

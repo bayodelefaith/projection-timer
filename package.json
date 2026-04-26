@@ -3,10 +3,29 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "main": "electron.js",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "electron:dev": "concurrently \"npm run dev\" \"wait-on http://localhost:5173 && electron .\"",
+    "package:win": "npm run build && electron-builder --win portable",
     "preview": "vite preview"
+  },
+  "build": {
+    "appId": "com.sepcam.projectiontimer",
+    "productName": "SEPCAM Projector",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron.js",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "logo.jpg"
+    }
   },
   "dependencies": {
     "react": "^18.2.0",
@@ -15,6 +34,11 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.2.1",
-    "vite": "^5.1.0"
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^41.3.0",
+    "electron-builder": "^26.8.1",
+    "vite": "^5.1.0",
+    "wait-on": "^9.0.5"
   }
 }
